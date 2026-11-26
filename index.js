@@ -4,6 +4,7 @@ const app = express()
 
 app.use(express.json())
 app.use(morgan(':method :url :status :response-time :body'))
+app.use(express.static('dist'))
 
 morgan.token('body', function (req, res) {
     return JSON.stringify(req.body)
