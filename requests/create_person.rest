@@ -1,0 +1,8 @@
+POST http://localhost:3001/api/persons/
+Content-Type: application/json
+
+{
+    "nimi" : "Arto Hellas",
+    "numero": "040123"
+
+}
