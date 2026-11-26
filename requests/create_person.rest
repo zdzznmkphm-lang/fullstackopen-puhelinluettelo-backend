@@ -1,8 +1,8 @@
-POST http://localhost:3001/api/persons/
+POST https://fullstackopen-puhelinluettelo-backend-0nu4.onrender.com/api/persons
 Content-Type: application/json
 
 {
-    "nimi" : "Arto Hellas",
+    "nimi" : "Matti Meikäläinen",
     "numero": "040123"
 
 }
