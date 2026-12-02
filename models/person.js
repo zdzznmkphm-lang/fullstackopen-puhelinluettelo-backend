@@ -9,7 +9,7 @@ mongoose.connect(url, { family: 4 })
     console.log('connected to MongoDB')
   })
   .catch((error) => {
-    console.log('error connecting to MongoDB:', error.message)
+    console.log('error connecting to MongoDB:', error)
   })
 
 const personSchema = new mongoose.Schema({
