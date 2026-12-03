@@ -17,19 +17,19 @@ if (process.argv.length < 3) {
 
 if (process.argv.length === 3) {
   Person.find({}).then(result => {
-    console.log("Puhelinluettelo")
+    console.log('Puhelinluettelo')
     result.forEach(person => {
       console.log(person.name, person.number)
     })
     mongoose.connection.close()
   })
 } else {
-    const person = new Person({
+  const person = new Person({
     name: name,
     number: number,
   })
 
-  person.save().then(result => {
+  person.save().then(() => {
     console.log(`lisätty ${name} number ${number} puhelinluetteloon`)
     mongoose.connection.close()
   })

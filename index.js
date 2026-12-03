@@ -9,98 +9,98 @@ app.use(express.json())
 app.use(morgan(':method :url :status :response-time :body'))
 app.use(express.static('dist'))
 
-morgan.token('body', function (req, res) {
-    return JSON.stringify(req.body)
+morgan.token('body', function (req) {
+  return JSON.stringify(req.body)
 })
 
 app.get('/api/persons', (request, response, next) => {
-    Person.find({})
+  Person.find({})
     .then(persons => {
-        response.json(persons)
-    })  
+      response.json(persons)
+    })
     .catch(error => next(error))
 })
 
 app.get('/info', (request, response, next) => {
-    const date = new Date()
-    Person.find({})
+  const date = new Date()
+  Person.find({})
     .then(persons => {
-        response.send(`<h1>Puhelinluettelo sisältää ${persons.length} henkilöä</h1> ${date}`)
-    })  
+      response.send(`<h1>Puhelinluettelo sisältää ${persons.length} henkilöä</h1> ${date}`)
+    })
     .catch(error => next(error))
 })
 
 app.get('/api/persons/:id', (request, response, next) => {
-    Person.findById(request.params.id)
+  Person.findById(request.params.id)
     .then(person => {
-        if (person) {
+      if (person) {
         response.json(person)
-    } else {
+      } else {
         response.status(404).end()
-    }
-    }) 
+      }
+    })
     .catch(error => next(error))
 })
 
 app.delete('/api/persons/:id', (request, response, next) => {
-    Person.findByIdAndDelete(request.params.id)
-    .then(result => {
-        response.status(204).end()
+  Person.findByIdAndDelete(request.params.id)
+    .then(() => {
+      response.status(204).end()
     })
     .catch(error => next(error))
 })
 
 app.post('/api/persons', (request, response, next) => {
-    const body = request.body
-    
-    if (!body.name) {
-        return response.status(400).json({error: 'nimi puuttuu'})
-    }
-    if (!body.number) {
-        return response.status(400).json({error: 'puhelinnumero puuttuu'})
-    }
-     const person = new Person ({
-        name: body.name,
-        number: body.number
-     })
-    
-     person.save().then(savedPerson => {
-        response.json(savedPerson)
-     })
+  const body = request.body
 
-     .catch(error => next(error))
+  if (!body.name) {
+    return response.status(400).json({ error: 'nimi puuttuu' })
+  }
+  if (!body.number) {
+    return response.status(400).json({ error: 'puhelinnumero puuttuu' })
+  }
+  const person = new Person ({
+    name: body.name,
+    number: body.number
+  })
+
+  person.save().then(savedPerson => {
+    response.json(savedPerson)
+  })
+
+    .catch(error => next(error))
 })
 
 app.put('/api/persons/:id', (request, response, next) => {
-    const { name, number } = request.body
-    Person.findById(request.params.id)
+  const { name, number } = request.body
+  Person.findById(request.params.id)
     .then(person => {
-        if (!person) {
-            return response.status(404).end()
-        }
+      if (!person) {
+        return response.status(404).end()
+      }
 
-        person.name = name
-        person.number = number
+      person.name = name
+      person.number = number
 
-        return person.save().then(updatedPerson => {
-            response.json(updatedPerson)
-        })
+      return person.save().then(updatedPerson => {
+        response.json(updatedPerson)
+      })
     })
     .catch(error => next(error))
 })
 
 const errorHandler = (error, request, response, next) => {
-    console.error(error.message)
-    if (error.name === 'CastError') {
-        return response.status(400).send({ error: 'malformatted id'})
-    } else if (error.name === 'ValidationError') {
-            return response.status(400).send({ error: error.message})
-    }
-    next(error)
+  console.error(error.message)
+  if (error.name === 'CastError') {
+    return response.status(400).send({ error: 'malformatted id' })
+  } else if (error.name === 'ValidationError') {
+    return response.status(400).send({ error: error.message })
+  }
+  next(error)
 }
 
 app.use(errorHandler)
 const PORT = 3001
 app.listen(PORT, () => {
-    console.log(`Serveri käynnissä portissa ${PORT}`)
+  console.log(`Serveri käynnissä portissa ${PORT}`)
 })
